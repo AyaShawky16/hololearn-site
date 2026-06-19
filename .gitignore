@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+
+# Registration video build artifacts (intermediate frames/audio/segments)
+tools/regvideo/out/

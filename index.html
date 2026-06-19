@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HoloLearn — holographic, AI-personalized learning. A VARK-adaptive platform with a 3D holo-teacher, AR lessons, and live parent–teacher meetings, in Arabic and English." />
+  <meta name="theme-color" content="#0EA5E9" />
+  <title>HoloLearn — Holographic, personalized learning for every student</title>
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HoloLearn — Holographic, personalized learning" />
+  <meta property="og:description" content="Turn any curriculum into an adaptive VARK lesson taught by a friendly 3D holo-teacher — in Arabic and English." />
+  <meta property="og:image" content="/screens/social-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Inline SVG favicon (HoloLearn mark) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230EA5E9'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- cursor spotlight (desktop, motion-ok) -->
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <!-- scroll progress -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ── Nav ── -->
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a class="brand" href="#top" aria-label="HoloLearn home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Holo<span>Learn</span></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#what">What we do</a>
+        <a href="#vark">VARK</a>
+        <a href="#getstarted">Get started</a>
+        <a href="#screens">Screens</a>
+        <a href="#platform">Platform</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn--sm" href="#contact">Request a demo</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__particles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="container hero__inner">
+      <p class="eyebrow reveal">AI · 3D · Holographic learning</p>
+      <h1 class="reveal">Holographic, personalized learning <span class="grad">for every student</span></h1>
+      <p class="hero__sub reveal">HoloLearn turns any curriculum into an adaptive lesson for the way each child
+        learns — Visual, Aural, Read/Write, and Kinesthetic — taught by a friendly 3D holo-teacher in Arabic and English.</p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--primary" href="#contact">Request a demo</a>
+        <a class="btn btn--ghost" href="#what">See what we build →</a>
+      </div>
+      <div class="hero__orbit reveal" aria-hidden="true">
+        <span class="dot dot--v"></span><span class="dot dot--a"></span>
+        <span class="dot dot--r"></span><span class="dot dot--k"></span>
+        <span class="hero__core">VARK</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Capability marquee ── -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>VARK-adaptive</span><span>•</span><span>3D Holo-teacher</span><span>•</span>
+      <span>AR lessons</span><span>•</span><span>Arabic &amp; English</span><span>•</span>
+      <span>Live meetings</span><span>•</span><span>AI-generated</span><span>•</span>
+      <span>Narrated videos</span><span>•</span><span>Podcasts</span><span>•</span>
+      <span>VARK-adaptive</span><span>•</span><span>3D Holo-teacher</span><span>•</span>
+      <span>AR lessons</span><span>•</span><span>Arabic &amp; English</span><span>•</span>
+      <span>Live meetings</span><span>•</span><span>AI-generated</span><span>•</span>
+      <span>Narrated videos</span><span>•</span><span>Podcasts</span><span>•</span>
+    </div>
+  </div>
+
+  <!-- ── What we do ── -->
+  <section class="section" id="what">
+    <div class="container">
+      <h2 class="section__title reveal">What we build</h2>
+      <p class="section__lead reveal">One platform, three surfaces, and an AI engine that makes every lesson personal.</p>
+      <div class="grid grid--3">
+        <article class="card reveal"><div class="card__ic ic--brand">◎</div><h3>VARK personalization</h3>
+          <p>An ONNX VARK model profiles each learner, then content is generated for their strongest learning styles.</p></article>
+        <article class="card reveal"><div class="card__ic ic--visual">✦</div><h3>Holographic AI teacher</h3>
+          <p>A customizable 3D holo-teacher explains every topic out loud — with voice, gestures, and emotion.</p></article>
+        <article class="card reveal"><div class="card__ic ic--kine">⬡</div><h3>3D &amp; AR lessons</h3>
+          <p>Real curated 3D models and AR let students explore concepts hands-on, step by step.</p></article>
+        <article class="card reveal"><div class="card__ic ic--readwrite">◉</div><h3>Live parent–teacher meetings</h3>
+          <p>Teachers post availability, parents book, and everyone joins a real in-app video call at the time.</p></article>
+        <article class="card reveal"><div class="card__ic ic--aural">▤</div><h3>School &amp; super-admin dashboards</h3>
+          <p>Manage schools, users, classes, content generation, attendance, and feedback from the web.</p></article>
+        <article class="card reveal"><div class="card__ic ic--brand">⟐</div><h3>Bilingual, by design</h3>
+          <p>Full Arabic and English — content, voice, and UI — built for the Egyptian curriculum and beyond.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── VARK ── -->
+  <section class="section section--tint" id="vark">
+    <div class="container">
+      <h2 class="section__title reveal">Built around how students actually learn</h2>
+      <p class="section__lead reveal">Every lesson is generated in four complementary modalities — so it clicks for each learner.</p>
+      <p class="vark__hint reveal">Tap a style to see what a learner gets ↓</p>
+      <div class="grid grid--4">
+        <button class="vark vark--v reveal" data-vark aria-pressed="false"><span class="vark__tag">Visual</span><h3>See it</h3>
+          <p>Diagrams, mind-maps and figures that turn ideas into pictures.</p>
+          <span class="vark__more">→ Animated mermaid diagrams &amp; real textbook figures per lesson.</span></button>
+        <button class="vark vark--a reveal" data-vark aria-pressed="false"><span class="vark__tag">Aural</span><h3>Hear it</h3>
+          <p>A warm spoken lesson and a two-voice podcast overview.</p>
+          <span class="vark__more">→ Natural Arabic &amp; English narration + a NotebookLM-style podcast.</span></button>
+        <button class="vark vark--r reveal" data-vark aria-pressed="false"><span class="vark__tag">Read / Write</span><h3>Read it</h3>
+          <p>Complete teach-first study notes with worked examples.</p>
+          <span class="vark__more">→ Full ~800-word guides, worked examples, recap &amp; practice questions.</span></button>
+        <button class="vark vark--k reveal" data-vark aria-pressed="false"><span class="vark__tag">Kinesthetic</span><h3>Do it</h3>
+          <p>Interactive practice plus lesson-matched 3D models to explore.</p>
+          <span class="vark__more">→ Drag/match/quiz activities + 3D models with a "what is this?" voice.</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How it works ── -->
+  <section class="section" id="how">
+    <div class="container">
+      <h2 class="section__title reveal">How it works</h2>
+      <ol class="steps steps--timeline">
+        <li class="step reveal"><span class="step__n">1</span><h3>Ingest the curriculum</h3>
+          <p>Upload a textbook or document — we extract and structure the real lesson content (Arabic or English).</p></li>
+        <li class="step reveal"><span class="step__n">2</span><h3>AI generates the lesson</h3>
+          <p>Our engine produces all four VARK modalities, a narrated video, a podcast, and matched 3D — grounded in the source.</p></li>
+        <li class="step reveal"><span class="step__n">3</span><h3>Students learn with the holo-teacher</h3>
+          <p>The 3D teacher explains, answers questions, and adapts to the student's learning style.</p></li>
+        <li class="step reveal"><span class="step__n">4</span><h3>Teachers &amp; parents track progress</h3>
+          <p>Dashboards, attendance, reports, quizzes and live meetings keep everyone in the loop.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Getting started (role-based) ── -->
+  <section class="section section--tint" id="getstarted">
+    <div class="container">
+      <h2 class="section__title reveal">Getting started — for everyone</h2>
+      <p class="section__lead reveal">Whether you're a student, a parent, or a teacher, you're set up in minutes.</p>
+      <div class="grid grid--3">
+        <article class="role reveal">
+          <div class="role__head"><span class="role__ic ic--brand">🎓</span><h3>Students</h3></div>
+          <ol class="role__steps">
+            <li>Sign in with the code your school gives you.</li>
+            <li>Take the quick VARK quiz so lessons fit how you learn.</li>
+            <li>Open a lesson — Watch, Listen, Read, or try it hands-on in 3D.</li>
+            <li>Ask the holo-teacher anything; it explains out loud.</li>
+            <li>Earn points, take quizzes, and join class meetings.</li>
+          </ol>
+        </article>
+        <article class="role reveal">
+          <div class="role__head"><span class="role__ic ic--readwrite">👨‍👩‍👧</span><h3>Parents</h3></div>
+          <ol class="role__steps">
+            <li>Create your account with your phone number.</li>
+            <li>See all your children — even across different schools.</li>
+            <li>Follow progress, marks, and weekly reports.</li>
+            <li>Book a meeting with a teacher and join the video call.</li>
+            <li>Send feedback to the school right from the app.</li>
+          </ol>
+        </article>
+        <article class="role reveal">
+          <div class="role__head"><span class="role__ic ic--kine">🧑‍🏫</span><h3>Teachers</h3></div>
+          <ol class="role__steps">
+            <li>Upload a textbook — AI builds the full VARK lesson.</li>
+            <li>Review and publish to your classes.</li>
+            <li>Set your availability so parents can book meetings.</li>
+            <li>Start a live class meeting; students get a "Join" prompt.</li>
+            <li>Track attendance, grade quizzes, and message families.</li>
+          </ol>
+        </article>
+      </div>
+
+      <!-- Animated registration walkthrough -->
+      <div class="regcta reveal">
+        <div class="regcta__text">
+          <span class="regcta__tag">▶ Animated walkthrough</span>
+          <h3>See exactly how to sign up — every role</h3>
+          <p>An animated, step-by-step guide to registering as a student, parent, teacher, school admin, or super admin.</p>
+        </div>
+        <div class="regcta__actions">
+          <a class="btn btn--primary" href="register.html">Play the walkthrough</a>
+          <a class="btn btn--ghost" href="register-all-roles.mp4" download>Download video (MP4)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── App screens ── -->
+  <section class="section" id="screens">
+    <div class="container">
+      <h2 class="section__title reveal">See it in the app</h2>
+      <p class="section__lead reveal">A friendly, bilingual experience for every learner.</p>
+      <div class="screens">
+        <!-- Each .phone shows a CSS mockup; drop a real PNG at /screens/<name>.png to replace. -->
+        <figure class="phone reveal">
+          <div class="phone__shot phone__shot--home" style="background-image:var(--shot-home)">
+            <div class="mock mock--home">
+              <span class="mock__bar"></span>
+              <span class="mock__hi">Hi, Mariam 👋</span>
+              <div class="mock__hero">Continue learning<br><b>Unit 2 · Motion</b></div>
+              <div class="mock__row"><i class="c--v"></i><i class="c--a"></i><i class="c--r"></i><i class="c--k"></i></div>
+              <div class="mock__card"></div><div class="mock__card"></div>
+            </div>
+          </div>
+          <figcaption>Student home</figcaption>
+        </figure>
+        <figure class="phone reveal">
+          <div class="phone__shot phone__shot--lesson" style="background-image:var(--shot-lesson)">
+            <div class="mock mock--lesson">
+              <span class="mock__bar"></span>
+              <div class="mock__tabs"><b class="c--v">Visual</b><b class="c--a">Aural</b><b class="c--r">Read</b><b class="c--k">Do</b></div>
+              <div class="mock__diagram"></div>
+              <div class="mock__line"></div><div class="mock__line short"></div><div class="mock__line"></div>
+            </div>
+          </div>
+          <figcaption>VARK lesson</figcaption>
+        </figure>
+        <figure class="phone reveal">
+          <div class="phone__shot phone__shot--holo" style="background-image:var(--shot-holo)">
+            <div class="mock mock--holo">
+              <span class="mock__bar light"></span>
+              <div class="mock__avatar"></div>
+              <span class="mock__status">Explaining…</span>
+              <div class="mock__bubble in">What is force?</div>
+              <div class="mock__bubble out"></div>
+              <div class="mock__bubble out short"></div>
+              <span class="mock__mic">🎙️</span>
+            </div>
+          </div>
+          <figcaption>Holo-teacher chat</figcaption>
+        </figure>
+        <figure class="phone reveal">
+          <div class="phone__shot phone__shot--3d" style="background-image:var(--shot-3d)">
+            <div class="mock mock--3d">
+              <span class="mock__bar"></span>
+              <div class="mock__stage"><span class="mock__cube"></span></div>
+              <div class="mock__chip">What is this? ▶ Listen</div>
+              <div class="mock__line"></div><div class="mock__line short"></div>
+            </div>
+          </div>
+          <figcaption>3D &amp; kinesthetic</figcaption>
+        </figure>
+      </div>
+      <p class="screens__note reveal">Showcase mockups — drop real captures into <code>public/screens/</code> (home/lesson/holo/3d.png) to display actual app screens.</p>
+    </div>
+  </section>
+
+  <!-- ── Platform ── -->
+  <section class="section section--dark" id="platform">
+    <div class="container">
+      <h2 class="section__title reveal">One platform, three surfaces</h2>
+      <div class="grid grid--3">
+        <article class="pcard reveal"><h3>📱 Mobile app</h3>
+          <p>For students, parents and teachers — lessons, holo-teacher chat, AR, quizzes, meetings and feedback.</p></article>
+        <article class="pcard reveal"><h3>🖥️ Web dashboard</h3>
+          <p>School admins and super admins manage users, subjects, classes, content generation and analytics.</p></article>
+        <article class="pcard reveal"><h3>⚙️ AI pipeline</h3>
+          <p>VARK content generation, 3D library matching, and natural Arabic/English text-to-speech.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section class="section" id="about">
+    <div class="container about">
+      <div class="about__text reveal">
+        <h2 class="section__title">Who we are</h2>
+        <p>We're a team building the future of personalized education — where every student gets a patient,
+          one-on-one teacher that explains things their way. We blend adaptive AI, holographic 3D, and a
+          deep respect for the classroom to make learning feel personal again, in the learner's own language.</p>
+      </div>
+      <div class="about__stats reveal">
+        <div class="stat"><strong data-count="4">0</strong><span>VARK modalities per lesson</span></div>
+        <div class="stat"><strong data-count="2">0</strong><span>Languages — Arabic &amp; English</span></div>
+        <div class="stat"><strong data-count="3">0</strong><span>Roles — student, parent, teacher</span></div>
+        <div class="stat"><strong>3D</strong><span>Holo-teacher &amp; AR</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ── -->
+  <section class="section" id="voices">
+    <div class="container">
+      <h2 class="section__title reveal">Loved by classrooms</h2>
+      <p class="section__lead reveal">What educators and families say about learning with HoloLearn.</p>
+      <div class="grid grid--3">
+        <figure class="quote reveal">
+          <div class="quote__stars">★★★★★</div>
+          <blockquote>"My students finally get to learn the way that suits them. The 3D holo-teacher explains in Arabic and they actually listen."</blockquote>
+          <figcaption><span class="quote__av">N</span><span><b>Ms. Nour</b><br>Grade 4 Teacher</span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <div class="quote__stars">★★★★★</div>
+          <blockquote>"I can follow my two children from one app and book a meeting with their teacher in seconds. It's a relief."</blockquote>
+          <figcaption><span class="quote__av">A</span><span><b>Ahmed</b><br>Parent</span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <div class="quote__stars">★★★★★</div>
+          <blockquote>"Uploading a textbook and getting a full lesson with video, podcast and 3D the same day changed how we plan."</blockquote>
+          <figcaption><span class="quote__av">S</span><span><b>Mr. Sherif</b><br>School Admin</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section class="section section--tint" id="faq">
+    <div class="container container--narrow">
+      <h2 class="section__title reveal">Frequently asked questions</h2>
+      <div class="faq reveal">
+        <details class="faq__item"><summary>What is the VARK assessment?</summary>
+          <p>A short quiz that identifies how a student learns best — Visual, Aural, Read/Write, or Kinesthetic — so every lesson is generated to match their strengths.</p></details>
+        <details class="faq__item"><summary>Does it work in Arabic?</summary>
+          <p>Yes. Content, the holo-teacher's voice, and the interface are fully bilingual — Arabic and English — built for the Egyptian curriculum and beyond.</p></details>
+        <details class="faq__item"><summary>Is the holo-teacher a real video call?</summary>
+          <p>The holo-teacher is an AI 3D tutor that explains topics with voice. Separately, parent–teacher and class meetings are real live video calls inside the app.</p></details>
+        <details class="faq__item"><summary>Where do the lessons come from?</summary>
+          <p>From your own curriculum — upload a textbook and our AI builds a complete lesson (notes, narrated video, podcast, diagrams, and matched 3D), grounded in the source material.</p></details>
+        <details class="faq__item"><summary>What devices are supported?</summary>
+          <p>A mobile app for students, parents, and teachers, plus a web dashboard for school and super admins.</p></details>
+        <details class="faq__item"><summary>How do we get started?</summary>
+          <p>Request a demo below — we'll set up your school, import a sample of your curriculum, and show a personalized lesson.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Get the app ── -->
+  <section class="getapp">
+    <div class="container getapp__inner reveal">
+      <div>
+        <h3>Get the HoloLearn app</h3>
+        <p>For students, parents, and teachers — iOS &amp; Android.</p>
+      </div>
+      <div class="getapp__badges">
+        <a class="store" href="#contact"><span class="store__sub">Coming soon to</span><span class="store__name"> App Store</span></a>
+        <a class="store" href="#contact"><span class="store__sub">Coming soon to</span><span class="store__name"> Google Play</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact / CTA ── -->
+  <section class="cta" id="contact">
+    <div class="container cta__inner reveal">
+      <h2>Bring HoloLearn to your school</h2>
+      <p>See a personalized, holographic lesson built from your own curriculum.</p>
+      <div class="cta__buttons">
+        <a class="btn btn--primary btn--lg" href="mailto:ayashawky2441907@gmail.com?subject=HoloLearn%20Demo%20Request">Email us</a>
+        <a class="btn btn--lg cta__btn-alt" href="tel:+201067710420">Call +20 106 771 0420</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container footer__top">
+      <div class="footer__brandcol">
+        <div class="brand"><span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Holo<span>Learn</span></span></div>
+        <p class="footer__tag">Holographic, AI-personalized learning for every student — in Arabic &amp; English.</p>
+        <div class="footer__social">
+          <a href="#contact" aria-label="Email" title="Email">✉</a>
+          <a href="#contact" aria-label="Phone" title="Phone">📞</a>
+          <a href="#contact" aria-label="LinkedIn" title="LinkedIn">in</a>
+          <a href="#contact" aria-label="X" title="X">𝕏</a>
+        </div>
+      </div>
+      <form class="newsletter" id="newsletter">
+        <label for="nlEmail">Stay in the loop</label>
+        <div class="newsletter__row">
+          <input id="nlEmail" type="email" placeholder="you@school.edu" autocomplete="email" required />
+          <button class="btn btn--primary btn--sm" type="submit">Subscribe</button>
+        </div>
+        <span class="newsletter__msg" id="nlMsg"></span>
+      </form>
+    </div>
+    <div class="container footer__inner">
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#what">What we do</a><a href="#vark">VARK</a>
+        <a href="#how">How it works</a><a href="#platform">Platform</a><a href="#about">About</a>
+      </nav>
+      <div class="footer__contact">
+        <a href="mailto:ayashawky2441907@gmail.com">✉ ayashawky2441907@gmail.com</a>
+        <a href="tel:+201067710420">📞 +20 106 771 0420</a>
+      </div>
+      <p class="footer__copy">© <span id="year">2026</span> HoloLearn. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- back to top -->
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <!-- ── Chatbot assistant (client-side knowledge base) ── -->
+  <div class="chatbot" id="chatbot">
+    <button class="chatbot__launch" id="chatLaunch" aria-label="Open the HoloLearn assistant" aria-expanded="false">
+      <span class="chatbot__launch-ic">💬</span>
+      <span class="chatbot__launch-x">✕</span>
+    </button>
+    <div class="chatbot__panel" id="chatPanel" role="dialog" aria-label="HoloLearn assistant" aria-hidden="true">
+      <div class="chatbot__head">
+        <span class="chatbot__avatar" aria-hidden="true"></span>
+        <div class="chatbot__id"><b>HoloLearn Assistant</b><span class="chatbot__status">Ask me about the platform</span></div>
+        <button class="chatbot__close" id="chatClose" aria-label="Close chat">✕</button>
+      </div>
+      <div class="chatbot__msgs" id="chatMsgs" aria-live="polite"></div>
+      <div class="chatbot__chips" id="chatChips"></div>
+      <form class="chatbot__input" id="chatForm" autocomplete="off">
+        <input id="chatText" type="text" placeholder="Type your question…" aria-label="Your question" />
+        <button type="submit" aria-label="Send message">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

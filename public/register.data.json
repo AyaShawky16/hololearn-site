@@ -1,0 +1,235 @@
+{
+  "title": "How to register on HoloLearn",
+  "subtitle": "Step-by-step sign-up for every role",
+  "roles": [
+    {
+      "id": "student",
+      "name": "Student",
+      "emoji": "🎓",
+      "device": "phone",
+      "accent": "#0EA5E9",
+      "where": "Mobile app · self sign-up",
+      "steps": [
+        {
+          "screen": "Who are you?",
+          "kind": "role-pick",
+          "pick": "Student",
+          "options": ["🎓 Student", "👨‍🏫 Teacher", "👨‍👩‍👧 Parent"],
+          "caption": "Open the HoloLearn app and choose your role.",
+          "narration": "Welcome to HoloLearn. When you open the app for the first time, you are asked who you are. As a learner, tap the Student card to begin."
+        },
+        {
+          "screen": "Create your account",
+          "kind": "form",
+          "fields": [
+            {"label": "Full name", "value": "Lina Hassan"},
+            {"label": "Email address", "value": "lina@student.com"},
+            {"label": "Grade", "value": "Grade 4", "type": "select"},
+            {"label": "Password", "value": "••••••••", "type": "password"},
+            {"label": "Confirm password", "value": "••••••••", "type": "password"}
+          ],
+          "button": "Create account",
+          "caption": "Enter your name, email, grade and a password.",
+          "narration": "Next, fill in your details: your full name, email address, the grade you are in, and a secure password. When everything looks good, tap Create account."
+        },
+        {
+          "screen": "Find your learning style",
+          "kind": "quiz",
+          "missions": ["Watch & see", "Listen & hear", "Read & write", "Build & do"],
+          "caption": "Play a short, fun VARK quiz.",
+          "narration": "Now the fun part. A short, playful quiz discovers how you learn best, whether by watching, listening, reading, or doing. Just pick what feels right in each mission."
+        },
+        {
+          "screen": "You're all set!",
+          "kind": "result",
+          "badge": "Visual learner",
+          "caption": "See your learning style and start learning.",
+          "narration": "And that's it. HoloLearn reveals your learning style and tailors every lesson to it. You land on your home screen, ready to learn with holograms, 3D models, audio and more."
+        }
+      ]
+    },
+    {
+      "id": "parent",
+      "name": "Parent",
+      "emoji": "👨‍👩‍👧",
+      "device": "phone",
+      "accent": "#10B981",
+      "where": "Mobile app · self sign-up",
+      "steps": [
+        {
+          "screen": "Who are you?",
+          "kind": "role-pick",
+          "pick": "Parent",
+          "options": ["🎓 Student", "👨‍🏫 Teacher", "👨‍👩‍👧 Parent"],
+          "caption": "Choose the Parent role.",
+          "narration": "Parents have their own simple sign-up. Open the app and tap the Parent card to get started."
+        },
+        {
+          "screen": "Your contact details  ·  Step 1 of 2",
+          "kind": "form",
+          "progress": 50,
+          "fields": [
+            {"label": "First name", "value": "Mona"},
+            {"label": "Last name", "value": "Saleh"},
+            {"label": "Phone number", "value": "+20 106 771 0420"}
+          ],
+          "hint": "Use the phone number your child's school registered for you.",
+          "button": "Continue",
+          "caption": "Enter your name and the phone the school has on file.",
+          "narration": "First, enter your name and the phone number your child's school already has on file for you. This is how HoloLearn securely links you to your child. Tap Continue."
+        },
+        {
+          "screen": "Choose your login  ·  Step 2 of 2",
+          "kind": "form",
+          "progress": 100,
+          "fields": [
+            {"label": "Email", "value": "mona@home.com"},
+            {"label": "Password", "value": "••••••••", "type": "password"},
+            {"label": "Confirm password", "value": "••••••••", "type": "password"}
+          ],
+          "button": "Complete registration",
+          "caption": "Pick the email and password you'll sign in with.",
+          "narration": "Then choose the email and password you will use to sign in from now on, and tap Complete registration."
+        },
+        {
+          "screen": "Welcome!",
+          "kind": "result",
+          "badge": "Linked to Lina",
+          "caption": "You're linked to your child instantly.",
+          "narration": "You are instantly connected to your child's progress. From your home screen you can follow grades, attendance, weekly reports, and message teachers."
+        }
+      ]
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "emoji": "👨‍🏫",
+      "device": "phone",
+      "accent": "#FF9F43",
+      "where": "Mobile app · self sign-up",
+      "steps": [
+        {
+          "screen": "Who are you?",
+          "kind": "role-pick",
+          "pick": "Teacher",
+          "options": ["🎓 Student", "👨‍🏫 Teacher", "👨‍👩‍👧 Parent"],
+          "caption": "Choose the Teacher role.",
+          "narration": "Teachers register right inside the app too. Open HoloLearn and tap the Teacher card."
+        },
+        {
+          "screen": "Teacher registration",
+          "kind": "form",
+          "fields": [
+            {"label": "Full name", "value": "Mr. Omar Adel"},
+            {"label": "Work email", "value": "omar@school.edu"},
+            {"label": "School", "value": "Modern School", "type": "select"},
+            {"label": "Employee ID", "value": "EMP-2041"},
+            {"label": "Primary subject", "value": "Mathematics", "type": "select"},
+            {"label": "Password", "value": "••••••••", "type": "password"}
+          ],
+          "button": "Register as teacher",
+          "caption": "Enter your work details and pick your school & subject.",
+          "narration": "Fill in your work email, pick your school and main subject from the list, add your employee ID, and set a password. Then tap Register as teacher."
+        },
+        {
+          "screen": "Verify your email",
+          "kind": "otp",
+          "code": ["4", "1", "9", "2", "0", "7"],
+          "caption": "Enter the 6-digit code sent to your email.",
+          "narration": "For security, we email you a six-digit code. Type it in to confirm your work email address."
+        },
+        {
+          "screen": "You're verified!",
+          "kind": "result",
+          "badge": "Teacher · Math",
+          "caption": "Start building lessons & classes.",
+          "narration": "You're verified and ready to go. Your home screen lets you build lessons, manage classes, grade work, and run live sessions with students."
+        }
+      ]
+    },
+    {
+      "id": "schooladmin",
+      "name": "School Admin",
+      "emoji": "🏫",
+      "device": "web",
+      "accent": "#8B5CF6",
+      "where": "Web dashboard · created by Super Admin",
+      "steps": [
+        {
+          "screen": "Dashboard · Users",
+          "kind": "web-action",
+          "action": "Invite user",
+          "caption": "An admin opens the dashboard and clicks Invite user.",
+          "narration": "School Admins are set up from the web dashboard. A Super Admin opens the Users area and clicks Invite user."
+        },
+        {
+          "screen": "Invite user",
+          "kind": "form",
+          "fields": [
+            {"label": "Role", "value": "School Admin", "type": "select"},
+            {"label": "First name", "value": "Sara"},
+            {"label": "Last name", "value": "Kamal"},
+            {"label": "Email", "value": "sara@school.edu"},
+            {"label": "Temporary password", "value": "••••••••", "type": "password"}
+          ],
+          "button": "Create user",
+          "caption": "Pick the role, fill the details, set a temporary password.",
+          "narration": "Choose the School Admin role, enter their name and email, and set a temporary password. Then click Create user."
+        },
+        {
+          "screen": "User created",
+          "kind": "result",
+          "badge": "School Admin ready",
+          "caption": "Credentials are shared with the new admin.",
+          "narration": "The account is created instantly and the credentials are shared with the new School Admin."
+        },
+        {
+          "screen": "Sign in to dashboard",
+          "kind": "form",
+          "fields": [
+            {"label": "Email", "value": "sara@school.edu"},
+            {"label": "Password", "value": "••••••••", "type": "password"}
+          ],
+          "button": "Sign in",
+          "caption": "The new admin signs in to manage the school.",
+          "narration": "The new admin signs in with those credentials and can now manage teachers, students, parents and classes for the whole school."
+        }
+      ]
+    },
+    {
+      "id": "superadmin",
+      "name": "Super Admin",
+      "emoji": "🛡️",
+      "device": "web",
+      "accent": "#1E1B4B",
+      "where": "Web dashboard · platform owner",
+      "steps": [
+        {
+          "screen": "HoloLearn dashboard",
+          "kind": "web-action",
+          "action": "Open dashboard",
+          "caption": "Open the platform dashboard in the browser.",
+          "narration": "The Super Admin oversees the entire platform from the web dashboard."
+        },
+        {
+          "screen": "Sign in",
+          "kind": "form",
+          "fields": [
+            {"label": "Email address", "value": "admin@hololearn.com"},
+            {"label": "Password", "value": "••••••••", "type": "password"}
+          ],
+          "button": "Sign in",
+          "caption": "Sign in with the platform owner account.",
+          "narration": "Signing in with the owner account unlocks control over every school on HoloLearn."
+        },
+        {
+          "screen": "Platform control",
+          "kind": "result",
+          "badge": "All schools",
+          "caption": "Create schools and manage all admins.",
+          "narration": "From here, the Super Admin creates schools, invites School Admins, and keeps the whole HoloLearn platform running smoothly."
+        }
+      ]
+    }
+  ]
+}
