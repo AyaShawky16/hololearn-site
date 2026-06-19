@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How to register · HoloLearn</title>
+<meta name="description" content="Animated walkthrough of how every role — student, parent, teacher, school admin and super admin — registers on HoloLearn." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230EA5E9'/%3E%3Ctext x='32' y='44' font-size='38' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EH%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --brand:#0EA5E9; --indigo:#1E1B4B; --indigo2:#312e81; --tint:#F5F5FF;
+    --visual:#8B5CF6; --aural:#0EA5E9; --readwrite:#10B981; --kine:#FF9F43;
+    --acc:#0EA5E9; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    color:#e8ecff; min-height:100vh; overflow-x:hidden;
+    background:
+      radial-gradient(1100px 700px at 80% -10%, rgba(139,92,246,.30), transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, rgba(14,165,233,.30), transparent 55%),
+      linear-gradient(160deg,#0b1030 0%, #16153f 55%, #1E1B4B 100%);
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+  .logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--visual));
+    display:grid;place-items:center;font-weight:900;color:#fff;box-shadow:0 8px 22px rgba(14,165,233,.45)}
+  .back{font-size:14px;color:#b9c2f5;text-decoration:none;border:1px solid rgba(255,255,255,.16);
+    padding:8px 14px;border-radius:999px;transition:.2s}
+  .back:hover{background:rgba(255,255,255,.08)}
+  .head{text-align:center;margin:6px 0 18px}
+  .head h1{font-size:clamp(24px,4vw,40px);font-weight:800;line-height:1.1;
+    background:linear-gradient(90deg,#fff,#c7d2fe 60%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .head p{color:#aab4ee;margin-top:8px;font-size:15px}
+  /* role tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 26px}
+  .tab{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.05);color:#dbe2ff;padding:9px 15px;border-radius:999px;cursor:pointer;
+    font-size:14px;font-weight:600;transition:.2s;backdrop-filter:blur(6px)}
+  .tab:hover{transform:translateY(-2px)}
+  .tab.on{color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .tab .e{font-size:18px}
+  /* stage */
+  .stage{display:flex;gap:34px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .panel{flex:1;min-width:280px;max-width:420px}
+  .where{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#aab4ee;
+    border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+  .where i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+  .panel h2{font-size:26px;font-weight:800;margin-bottom:6px}
+  .caption{color:#c3cbff;font-size:16px;line-height:1.5;min-height:48px}
+  .narr{color:#8e99d6;font-size:13.5px;line-height:1.55;margin-top:12px;
+    border-left:3px solid var(--acc);padding-left:12px;min-height:40px}
+  /* progress dots */
+  .dots{display:flex;gap:9px;margin:20px 0 8px;flex-wrap:wrap}
+  .dot{height:8px;border-radius:999px;background:rgba(255,255,255,.18);width:26px;transition:.35s;cursor:pointer}
+  .dot.on{background:var(--acc);width:46px;box-shadow:0 0 14px var(--acc)}
+  .dot.done{background:rgba(255,255,255,.45)}
+  /* transport */
+  .controls{display:flex;align-items:center;gap:10px;margin-top:18px}
+  .ctrl{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center;transition:.2s}
+  .ctrl:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+  .ctrl.play{width:54px;height:54px;background:linear-gradient(135deg,var(--brand),var(--visual));border:none;
+    box-shadow:0 12px 30px rgba(14,165,233,.5)}
+  .ctrl svg{width:20px;height:20px;fill:#fff}
+  .speed{margin-left:auto;font-size:13px;color:#aab4ee;display:flex;gap:6px;align-items:center}
+  .speed b{color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.18);padding:3px 9px;border-radius:8px}
+  /* ===== devices ===== */
+  .devwrap{flex:0 0 auto;display:grid;place-items:center;perspective:1400px}
+  .glow{position:relative}
+  .glow::before{content:"";position:absolute;inset:-40px;border-radius:50%;
+    background:radial-gradient(circle,var(--acc),transparent 65%);opacity:.30;filter:blur(20px);z-index:-1;
+    animation:breathe 4s ease-in-out infinite}
+  @keyframes breathe{50%{opacity:.5}}
+  /* phone */
+  .phone{width:300px;height:610px;border-radius:42px;background:#0b0f24;padding:12px;
+    box-shadow:0 40px 80px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.06);position:relative}
+  .phone::after{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);
+    width:120px;height:26px;background:#0b0f24;border-radius:0 0 16px 16px;z-index:5}
+  /* web */
+  .web{width:560px;max-width:88vw;height:392px;border-radius:16px;background:#0b0f24;padding:0;overflow:hidden;
+    box-shadow:0 40px 80px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08)}
+  .chrome{height:40px;background:#11162e;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .chrome i{width:11px;height:11px;border-radius:50%}
+  .chrome .r{background:#ff5f57}.chrome .y{background:#febc2e}.chrome .g{background:#28c840}
+  .chrome .url{margin-left:12px;flex:1;height:22px;border-radius:7px;background:#0b0f24;color:#8b95c9;
+    font-size:11px;display:flex;align-items:center;padding:0 10px}
+  /* screen */
+  .scr{position:absolute;inset:12px;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#fff,#f3f4ff)}
+  .web .scr{position:static;inset:auto;border-radius:0;height:calc(392px - 40px)}
+  .scr,.scr *{color:var(--ink)}
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:30px 22px 22px;
+    opacity:0;transform:translateX(28px);transition:opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1)}
+  .web .screen{padding:26px 30px}
+  .screen.in{opacity:1;transform:none}
+  .shead{text-align:center;margin-bottom:16px}
+  .web .shead{text-align:left}
+  .sapp{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--acc);text-transform:uppercase}
+  .stitle{font-size:19px;font-weight:800;margin-top:4px;color:var(--ink)}
+  .web .stitle{font-size:22px}
+  /* role pick */
+  .opts{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+  .opt{border:2px solid var(--line);border-radius:16px;padding:16px;font-size:16px;font-weight:700;
+    display:flex;align-items:center;gap:12px;background:#fff;transition:.3s;color:var(--ink)}
+  .opt .oe{font-size:24px}
+  .opt.tap{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%, #fff);
+    transform:scale(1.03);box-shadow:0 14px 30px color-mix(in srgb,var(--acc) 35%, transparent)}
+  /* form */
+  .pbar{height:6px;border-radius:999px;background:var(--line);margin-bottom:14px;overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .8s ease;border-radius:999px}
+  .fields{display:flex;flex-direction:column;gap:11px;flex:1;overflow:auto}
+  .web .fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .flbl{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .finput{border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;min-height:40px;
+    display:flex;align-items:center;background:#fff;font-size:14px;transition:.2s;position:relative}
+  .finput.focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%, transparent)}
+  .finput .ftext{white-space:nowrap;overflow:hidden}
+  .finput.sel::after{content:"▾";margin-left:auto;color:var(--muted);font-size:13px}
+  .caret{width:2px;height:17px;background:var(--acc);margin-left:1px;opacity:0}
+  .finput.focus .caret{opacity:1;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hint{font-size:11.5px;color:#0f766e;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;
+    padding:9px 11px;margin-top:10px;line-height:1.4}
+  .cta{margin-top:14px;border:none;border-radius:13px;padding:14px;font-size:15px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%, #6d28d9));cursor:pointer;
+    box-shadow:0 12px 26px color-mix(in srgb,var(--acc) 40%, transparent);transition:.15s}
+  .cta.press{transform:scale(.95);filter:brightness(.92)}
+  /* quiz */
+  .missions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .mission{border:2px solid var(--line);border-radius:16px;padding:18px 12px;text-align:center;font-weight:700;
+    font-size:14px;background:#fff;position:relative;transition:.3s;color:var(--ink)}
+  .mission .mi{font-size:26px;display:block;margin-bottom:6px}
+  .mission.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%, #fff);transform:translateY(-3px)}
+  .mission.sel::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--acc);font-weight:900}
+  /* otp */
+  .otp{display:flex;gap:10px;justify-content:center;margin:20px 0}
+  .otpbox{width:42px;height:54px;border:2px solid var(--line);border-radius:12px;display:grid;place-items:center;
+    font-size:24px;font-weight:800;color:var(--ink);transition:.2s}
+  .otpbox.fill{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%, #fff)}
+  .otpinfo{text-align:center;color:var(--muted);font-size:13px;margin-top:4px}
+  /* result */
+  .result{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+  .check{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 50%, #6d28d9));
+    box-shadow:0 18px 40px color-mix(in srgb,var(--acc) 45%, transparent);transform:scale(0);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+  .result.show .check{transform:scale(1)}
+  .check svg{width:48px;height:48px;stroke:#fff;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .5s .25s ease}
+  .result.show .check svg{stroke-dashoffset:0}
+  .rtitle{font-size:22px;font-weight:800;color:var(--ink)}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-weight:800;
+    font-size:14px;color:#fff;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 50%, #6d28d9));
+    opacity:0;transform:translateY(10px);transition:.5s .35s}
+  .result.show .badge{opacity:1;transform:none}
+  /* tap cursor */
+  .cursor{position:absolute;width:26px;height:26px;border-radius:50%;border:2px solid var(--acc);
+    background:color-mix(in srgb,var(--acc) 25%, transparent);pointer-events:none;opacity:0;z-index:30;
+    transform:translate(-50%,-50%);transition:opacity .2s, left .4s ease, top .4s ease}
+  .cursor.on{opacity:1}
+  .cursor.click{animation:clickp .4s ease}
+  @keyframes clickp{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(.6)}100%{transform:translate(-50%,-50%) scale(1)}}
+  .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .confetti span{position:absolute;top:-12px;width:8px;height:13px;border-radius:2px;opacity:.9;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+  .foot{text-align:center;color:#8e99d6;font-size:13px;margin-top:34px}
+  .foot a{color:#c7d2fe}
+  @media (max-width:760px){
+    .web{height:340px}.web .scr{height:300px}
+    .narr{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+  /* ===== shot mode (video frame capture) ===== */
+  body.shot{overflow:hidden}
+  body.shot .wrap{display:none}
+  .slide{position:fixed;inset:0;display:flex;align-items:center;gap:60px;padding:0 90px;
+    justify-content:center}
+  .slide .stext{flex:1;max-width:520px}
+  .slide .kick{font-size:18px;font-weight:800;letter-spacing:3px;color:var(--acc);text-transform:uppercase}
+  .slide .rname{font-size:46px;font-weight:900;margin:10px 0 4px;color:#fff;display:flex;align-items:center;gap:14px}
+  .slide .rname .e{font-size:46px}
+  .slide .stp{font-size:28px;font-weight:800;color:#dbe2ff;margin-bottom:14px}
+  .slide .cap{font-size:21px;line-height:1.5;color:#c3cbff}
+  .slide .sd{display:flex;gap:10px;margin-top:26px}
+  .slide .sd i{height:9px;width:30px;border-radius:999px;background:rgba(255,255,255,.2)}
+  .slide .sd i.on{background:var(--acc);width:54px;box-shadow:0 0 16px var(--acc)}
+  .slide .sd i.done{background:rgba(255,255,255,.5)}
+  .slide .brand{position:fixed;bottom:34px;left:90px;font-weight:800;color:#aab4ee;font-size:18px;
+    display:flex;align-items:center;gap:10px}
+  .slide .brand .mk{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--visual));
+    display:grid;place-items:center;color:#fff;font-weight:900}
+  .slide .devwrap{transform:scale(.96)}
+  .slide .screen{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="/"><span class="mark">H</span> HoloLearn</a>
+    <a class="back" href="/">← Back to site</a>
+  </div>
+  <div class="head">
+    <h1 id="ttl">How to register on HoloLearn</h1>
+    <p id="sub">Step-by-step sign-up for every role</p>
+  </div>
+  <div class="tabs" id="tabs"></div>
+
+  <div class="stage">
+    <div class="devwrap"><div class="glow" id="devhost"></div></div>
+    <div class="panel">
+      <span class="where"><i></i><span id="where"></span></span>
+      <h2 id="screenName"></h2>
+      <div class="caption" id="caption"></div>
+      <div class="narr" id="narr"></div>
+      <div class="dots" id="dots"></div>
+      <div class="controls">
+        <button class="ctrl" id="prev" title="Previous">
+          <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6V6z"/></svg></button>
+        <button class="ctrl play" id="play" title="Play / pause"></button>
+        <button class="ctrl" id="next" title="Next">
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6V6z"/></svg></button>
+        <button class="ctrl" id="restart" title="Restart">
+          <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+        <span class="speed">Speed
+          <b data-spd="1.4">Slow</b><b data-spd="1" class="on">Normal</b><b data-spd="0.6">Fast</b>
+        </span>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Built into the HoloLearn platform · <a href="/">hololearn marketing site</a></p>
+</div>
+
+<script>
+const PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+const PAUSE_SVG = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+let DATA=null, ri=0, si=0, token=0, playing=false, spd=1;
+
+const $=s=>document.querySelector(s);
+const devhost=$('#devhost');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms*spd));
+async function hold(ms){ const end=Date.now()+ms*spd; while(Date.now()<end){ if(token!==MY)throw 0; await new Promise(r=>setTimeout(r,40)); } }
+let MY=0;
+
+function buildTabs(){
+  $('#tabs').innerHTML='';
+  DATA.roles.forEach((r,i)=>{
+    const b=document.createElement('button');
+    b.className='tab'+(i===ri?' on':'');
+    b.style.cssText = i===ri ? `background:linear-gradient(135deg,${r.accent},${mix(r.accent)})` : '';
+    b.innerHTML=`<span class="e">${r.emoji}</span>${r.name}`;
+    b.onclick=()=>{ ri=i; si=0; render(); };
+    $('#tabs').appendChild(b);
+  });
+}
+function mix(c){ return 'color-mix(in srgb,'+c+' 55%, #6d28d9)'; }
+
+function deviceShell(role){
+  if(role.device==='web'){
+    return `<div class="web"><div class="chrome"><i class="r"></i><i class="y"></i><i class="g"></i>
+      <span class="url">dashboard.hololearn.com</span></div>
+      <div class="scr"><div class="cursor" id="cursor"></div><div class="screen" id="screen"></div></div></div>`;
+  }
+  return `<div class="phone"><div class="scr"><div class="cursor" id="cursor"></div>
+    <div class="screen" id="screen"></div></div></div>`;
+}
+
+function fieldHTML(f){
+  const sel=f.type==='select'?' sel':'';
+  return `<div class="field"><span class="flbl">${f.label}</span>
+    <div class="finput${sel}" data-val="${f.value}"><span class="ftext"></span><span class="caret"></span></div></div>`;
+}
+
+function screenHTML(role,step){
+  let body='';
+  const headApp = role.device==='web' ? 'HoloLearn Dashboard' : 'HoloLearn';
+  const head=`<div class="shead"><div class="sapp">${headApp}</div><div class="stitle">${step.screen}</div></div>`;
+  if(step.kind==='role-pick'){
+    body=`<div class="opts">${step.options.map(o=>{
+      const e=o.split(' ')[0], t=o.replace(e,'').trim();
+      return `<div class="opt" data-pick="${t}"><span class="oe">${e}</span>${t}</div>`;}).join('')}</div>`;
+  } else if(step.kind==='form'){
+    const pb = step.progress!=null ? `<div class="pbar"><i data-w="${step.progress}"></i></div>`:'';
+    const hint = step.hint ? `<div class="hint">💡 ${step.hint}</div>`:'';
+    body=`${pb}<div class="fields">${step.fields.map(fieldHTML).join('')}</div>${hint}
+      <button class="cta">${step.button}</button>`;
+  } else if(step.kind==='quiz'){
+    const ic=['👁️','👂','📖','🛠️'];
+    body=`<div class="missions">${step.missions.map((m,i)=>
+      `<div class="mission"><span class="mi">${ic[i]||'⭐'}</span>${m}</div>`).join('')}</div>`;
+  } else if(step.kind==='otp'){
+    body=`<div class="otp">${step.code.map(()=>`<div class="otpbox"></div>`).join('')}</div>
+      <div class="otpinfo">Code sent to your email · expires in 60s</div>`;
+  } else if(step.kind==='web-action'){
+    body=`<div class="opts"><div class="opt" data-pick="${step.action}"><span class="oe">➕</span>${step.action}</div></div>`;
+  } else if(step.kind==='result'){
+    body=`<div class="result"><div class="confetti"></div>
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+      <div class="rtitle">${step.screen}</div>
+      ${step.badge?`<span class="badge">${step.badge}</span>`:''}</div>`;
+  }
+  return head+body;
+}
+
+async function moveCursor(target){
+  const cur=$('#cursor'); if(!cur||!target) return;
+  const sr=cur.parentElement.getBoundingClientRect(), tr=target.getBoundingClientRect();
+  cur.classList.add('on');
+  cur.style.left=(tr.left-sr.left+tr.width/2)+'px';
+  cur.style.top=(tr.top-sr.top+tr.height/2)+'px';
+  await sleep(420);
+}
+async function clickCursor(){ const c=$('#cursor'); if(c){c.classList.remove('click');void c.offsetWidth;c.classList.add('click');} await sleep(380); }
+
+async function typeInto(inp){
+  const val=inp.dataset.val, txt=inp.querySelector('.ftext');
+  inp.classList.add('focus'); await sleep(180);
+  txt.textContent='';
+  for(const ch of val){ if(token!==MY)throw 0; txt.textContent+=ch; await sleep(inp.classList.contains('sel')?0:34); }
+  if(inp.classList.contains('sel')){ txt.textContent=val; }
+  await sleep(160); inp.classList.remove('focus');
+}
+
+function confetti(){
+  const c=$('.confetti'); if(!c)return;
+  const cols=['#0EA5E9','#8B5CF6','#10B981','#FF9F43','#f43f5e'];
+  for(let i=0;i<26;i++){ const s=document.createElement('span');
+    s.style.left=Math.random()*100+'%'; s.style.background=cols[i%cols.length];
+    s.style.animationDuration=(1.6+Math.random()*1.4)+'s'; s.style.animationDelay=(Math.random()*.5)+'s';
+    c.appendChild(s);}
+}
+
+async function animate(role,step){
+  const screen=$('#screen');
+  await sleep(60); screen.classList.add('in'); await sleep(400);
+  if(step.kind==='role-pick'||step.kind==='web-action'){
+    const pick=step.pick||step.action;
+    const el=[...document.querySelectorAll('.opt')].find(o=>o.dataset.pick===pick)||document.querySelector('.opt');
+    await moveCursor(el); await clickCursor(); el.classList.add('tap'); await hold(900);
+  } else if(step.kind==='form'){
+    const pb=$('.pbar i'); if(pb) requestAnimationFrame(()=>pb.style.width=pb.dataset.w+'%');
+    for(const inp of document.querySelectorAll('.finput')){ if(token!==MY)throw 0; await typeInto(inp); }
+    const cta=$('.cta'); await moveCursor(cta); await clickCursor(); cta.classList.add('press'); await hold(600);
+  } else if(step.kind==='quiz'){
+    const ms=[...document.querySelectorAll('.mission')];
+    for(const m of ms){ if(token!==MY)throw 0; await moveCursor(m); await clickCursor(); m.classList.add('sel'); await sleep(260); }
+    await hold(700);
+  } else if(step.kind==='otp'){
+    const boxes=[...document.querySelectorAll('.otpbox')];
+    for(let i=0;i<boxes.length;i++){ if(token!==MY)throw 0; boxes[i].textContent=step.code[i]; boxes[i].classList.add('fill'); await sleep(220); }
+    await hold(800);
+  } else if(step.kind==='result'){
+    $('.result').classList.add('show'); confetti(); await hold(1500);
+  }
+}
+
+function buildDots(){
+  const role=DATA.roles[ri]; const d=$('#dots'); d.innerHTML='';
+  role.steps.forEach((_,i)=>{ const x=document.createElement('div');
+    x.className='dot'+(i===si?' on':i<si?' done':''); x.onclick=()=>{ si=i; render(); }; d.appendChild(x); });
+}
+
+async function render(){
+  MY=++token;
+  const role=DATA.roles[ri], step=role.steps[si];
+  document.documentElement.style.setProperty('--acc', role.accent);
+  buildTabs(); buildDots();
+  $('#where').textContent=role.where;
+  $('#screenName').textContent=role.name+' · '+(si+1)+'/'+role.steps.length;
+  $('#caption').textContent=step.caption;
+  $('#narr').textContent=step.narration;
+  devhost.innerHTML=deviceShell(role);
+  $('#screen').innerHTML=screenHTML(role,step);
+  try{
+    await animate(role,step);
+    if(token!==MY) return;
+    if(playing){ await hold(900); if(token!==MY)return; advance(); }
+  }catch(e){/* cancelled */}
+}
+
+function advance(){
+  const role=DATA.roles[ri];
+  if(si<role.steps.length-1){ si++; }
+  else if(ri<DATA.roles.length-1){ ri++; si=0; }
+  else { playing=false; setPlayIcon(); return; }
+  render();
+}
+function setPlayIcon(){ $('#play').innerHTML = playing?PAUSE_SVG:PLAY_SVG; }
+
+$('#play').onclick=()=>{ playing=!playing; setPlayIcon(); if(playing) render(); else token++; };
+$('#next').onclick=()=>{ playing=false; setPlayIcon(); advance(); };
+$('#prev').onclick=()=>{ playing=false; setPlayIcon();
+  if(si>0)si--; else if(ri>0){ri--; si=DATA.roles[ri].steps.length-1;} render(); };
+$('#restart').onclick=()=>{ ri=0; si=0; playing=true; setPlayIcon(); render(); };
+document.querySelectorAll('.speed b').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.speed b').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); spd=parseFloat(b.dataset.spd);
+});
+
+// ---- Shot mode: render one step as a static 1280x720 slide for video capture ----
+function fillFinal(step){
+  document.querySelectorAll('.finput').forEach(inp=>{ inp.querySelector('.ftext').textContent=inp.dataset.val; });
+  const pb=$('.pbar i'); if(pb) pb.style.width=pb.dataset.w+'%';
+  if(step.kind==='role-pick'||step.kind==='web-action'){
+    const pick=step.pick||step.action;
+    const el=[...document.querySelectorAll('.opt')].find(o=>o.dataset.pick===pick)||document.querySelector('.opt');
+    if(el) el.classList.add('tap');
+  }
+  if(step.kind==='quiz') document.querySelectorAll('.mission').forEach(m=>m.classList.add('sel'));
+  if(step.kind==='otp') document.querySelectorAll('.otpbox').forEach((b,i)=>{b.textContent=step.code[i];b.classList.add('fill');});
+  if(step.kind==='result'){ $('.result').classList.add('show'); confetti(); }
+  $('#screen').classList.add('in');
+}
+function renderShot(r,s){
+  document.body.classList.add('shot');
+  const role=DATA.roles[r], step=role.steps[s];
+  document.documentElement.style.setProperty('--acc', role.accent);
+  const dots=role.steps.map((_,i)=>`<i class="${i===s?'on':i<s?'done':''}"></i>`).join('');
+  const slide=document.createElement('div');
+  slide.className='slide';
+  slide.innerHTML=`
+    <div class="stext">
+      <div class="kick">How to register</div>
+      <div class="rname"><span class="e">${role.emoji}</span>${role.name}</div>
+      <div class="stp">${step.screen.replace(/·.*$/,'').trim()}</div>
+      <div class="cap">${step.caption}</div>
+      <div class="sd">${dots}</div>
+    </div>
+    <div class="devwrap"><div class="glow" id="devhost"></div></div>
+    <div class="brand"><span class="mk">H</span>HoloLearn · ${role.where}</div>`;
+  document.body.appendChild(slide);
+  const host=slide.querySelector('#devhost');
+  host.innerHTML=deviceShell(role);
+  host.querySelector('#screen').innerHTML=screenHTML(role,step);
+  // remove cursor in shots
+  const c=host.querySelector('#cursor'); if(c) c.remove();
+  fillFinal(step);
+}
+
+function renderCard(kind,d){
+  document.body.classList.add('shot');
+  document.documentElement.style.setProperty('--acc','#0EA5E9');
+  const card=document.createElement('div');
+  card.className='slide';
+  card.style.justifyContent='center'; card.style.textAlign='center'; card.style.flexDirection='column';
+  if(kind==='intro'){
+    const chips=d.roles.map(r=>`<span style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.2);
+      padding:10px 18px;border-radius:999px;font-size:20px;font-weight:700;margin:6px">
+      <span style="font-size:24px">${r.emoji}</span>${r.name}</span>`).join('');
+    card.innerHTML=`
+      <div style="display:flex;align-items:center;gap:16px;justify-content:center;margin-bottom:18px">
+        <span style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--brand),var(--visual));
+          display:grid;place-items:center;font-size:34px;font-weight:900;color:#fff;box-shadow:0 14px 36px rgba(14,165,233,.5)">H</span>
+        <span style="font-size:40px;font-weight:900;color:#fff">HoloLearn</span></div>
+      <div style="font-size:58px;font-weight:900;background:linear-gradient(90deg,#fff,#c7d2fe);-webkit-background-clip:text;background-clip:text;color:transparent">${d.title}</div>
+      <div style="font-size:24px;color:#aab4ee;margin:14px 0 26px">${d.subtitle}</div>
+      <div style="max-width:840px">${chips}</div>`;
+  } else {
+    card.innerHTML=`
+      <div style="display:flex;align-items:center;gap:16px;justify-content:center;margin-bottom:20px">
+        <span style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--brand),var(--visual));
+          display:grid;place-items:center;font-size:34px;font-weight:900;color:#fff">H</span>
+        <span style="font-size:40px;font-weight:900;color:#fff">HoloLearn</span></div>
+      <div style="font-size:50px;font-weight:900;color:#fff">Ready when you are.</div>
+      <div style="font-size:23px;color:#c3cbff;margin:16px 0 8px">Download the app or open the dashboard to get started.</div>
+      <div style="font-size:19px;color:#aab4ee">ayashawky2441907@gmail.com · +20 106 771 0420</div>`;
+  }
+  document.body.appendChild(card);
+}
+
+const params=new URLSearchParams(location.search);
+fetch('register.data.json').then(r=>r.json()).then(d=>{
+  DATA=d;
+  if(params.has('shot')){
+    const v=params.get('shot');
+    if(v==='intro'||v==='outro'){ renderCard(v,d); return; }
+    const [r,s]=v.split(',').map(n=>parseInt(n,10));
+    renderShot(r,s);
+    return;
+  }
+  $('#ttl').textContent=d.title; $('#sub').textContent=d.subtitle;
+  playing=true; setPlayIcon(); render();
+}).catch(e=>{ $('#caption').textContent='Could not load registration data.'; });
+</script>
+</body>
+</html>
